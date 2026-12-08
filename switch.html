@@ -1,0 +1,747 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>WORD SWITCH</title>  <style>  
+* {  
+  margin: 0;  
+  padding: 0;  
+  box-sizing: border-box;  
+  font-family: Arial, sans-serif;  
+}  
+  
+body {  
+  background: #050a07;  
+  color: white;  
+  min-height: 100vh;  
+}  
+  
+header {  
+  text-align: center;  
+  padding: 22px 10px;  
+  border-bottom: 1px solid #183b29;  
+}  
+  
+.logo {  
+  font-size: 30px;  
+  font-weight: 900;  
+  letter-spacing: 3px;  
+  color: #36ff8a;  
+}  
+  
+.logo span { color: white; }  
+  
+.tagline {  
+  color: #91a99a;  
+  font-size: 11px;  
+  letter-spacing: 2px;  
+  margin-top: 7px;  
+}  
+  
+.container {  
+  max-width: 520px;  
+  margin: auto;  
+  padding: 20px;  
+}  
+  
+.screen { display: none; }  
+.screen.active { display: block; }  
+  
+.hero {  
+  text-align: center;  
+  padding: 45px 5px 30px;  
+}  
+  
+.hero h1 {  
+  font-size: 39px;  
+  line-height: 1.2;  
+}  
+  
+.hero h1 span { color: #36ff8a; }  
+  
+.hero p {  
+  color: #9eb0a3;  
+  line-height: 1.7;  
+  margin-top: 15px;  
+  font-size: 14px;  
+}  
+  
+.card {  
+  background: #0b160f;  
+  border: 1px solid #1d3928;  
+  padding: 20px;  
+  border-radius: 14px;  
+  margin-bottom: 16px;  
+}  
+  
+h2 {  
+  color: #36ff8a;  
+  font-size: 19px;  
+  margin-bottom: 17px;  
+}  
+  
+label {  
+  display: block;  
+  color: #a9bbae;  
+  font-size: 13px;  
+  margin: 16px 0 8px;  
+}  
+  
+input {  
+  width: 100%;  
+  padding: 15px;  
+  background: #101e15;  
+  border: 1px solid #294d36;  
+  border-radius: 8px;  
+  color: white;  
+  font-size: 16px;  
+  outline: none;  
+}  
+  
+input:focus { border-color: #36ff8a; }  
+  
+button {  
+  width: 100%;  
+  padding: 15px;  
+  margin-top: 13px;  
+  border: none;  
+  border-radius: 8px;  
+  background: #36ff8a;  
+  color: #041109;  
+  font-weight: bold;  
+  font-size: 15px;  
+  cursor: pointer;  
+}  
+  
+button.secondary {  
+  background: #12251a;  
+  color: #36ff8a;  
+  border: 1px solid #235337;  
+}  
+  
+button:disabled {  
+  opacity: .5;  
+  cursor: not-allowed;  
+}  
+  
+.word {  
+  text-align: center;  
+  font-size: 43px;  
+  font-weight: 900;  
+  letter-spacing: 7px;  
+  color: #36ff8a;  
+  padding: 25px 0;  
+  overflow-wrap: anywhere;  
+}  
+  
+.player {  
+  background: #102117;  
+  padding: 15px;  
+  margin-bottom: 9px;  
+  border-radius: 8px;  
+  display: flex;  
+  justify-content: space-between;  
+  align-items: center;  
+}  
+  
+.active-player {  
+  border: 1px solid #36ff8a;  
+  box-shadow: 0 0 10px #36ff8a22;  
+}  
+  
+.status {  
+  color: #36ff8a;  
+  font-size: 11px;  
+}  
+  
+.history {  
+  color: #b6c9bb;  
+  line-height: 2;  
+  overflow-wrap: anywhere;  
+}  
+  
+.message {  
+  color: #36ff8a;  
+  text-align: center;  
+  font-size: 13px;  
+  line-height: 1.6;  
+  margin-top: 15px;  
+}  
+  
+.definition {  
+  color: #a7b9ac;  
+  font-size: 13px;  
+  line-height: 1.6;  
+  margin-top: 10px;  
+}  
+  
+#challengeBox { display: none; }  
+  
+footer {  
+  text-align: center;  
+  color: #53685a;  
+  padding: 25px;  
+  font-size: 11px;  
+}  
+  
+.result-icon {  
+  font-size: 65px;  
+  margin-bottom: 15px;  
+}  
+  
+.center { text-align: center; }  
+  
+.small {  
+  font-size: 12px;  
+  color: #849b8b;  
+}  
+</style>  </head>  <body>  <header>  
+  <div class="logo">WORD <span>SWITCH</span></div>  
+  <div class="tagline">CHANGE A LETTER. CREATE A WORD.</div>  
+</header>  <div class="container">  <!-- HOME -->  <section id="home" class="screen active">    <div class="hero">  
+    <h1>ONE WORD.<br>  
+    <span>ENDLESS</span><br>  
+    POSSIBILITIES.</h1>  <p>  
+  Challenge another player in a battle  
+  of vocabulary, creativity and intelligence.  
+  Can you avoid getting stuck?  
+</p>  
+
+<button onclick="showScreen('setup')">  
+  START PLAYING  
+</button>  
+
+<button class="secondary"  
+  onclick="showScreen('instructions')">  
+  HOW TO PLAY  
+</button>
+
+  </div>    <div class="card">  
+    <h2>GAME FEATURES</h2>  
+    <p>👥 Two players</p><br>  
+    <p>🔤 Change exactly one letter</p><br>  
+    <p>🚫 No repeated words</p><br>  
+    <p>⏳ Unlimited time</p><br>  
+    <p>🏆 Winner and draw detection</p>  
+  </div>  </section>  <!-- SETUP -->  <section id="setup" class="screen">    <h2>PLAYER SETUP</h2>    <div class="card">  <label>PLAYER 1 NAME</label>  
+<input id="player1" placeholder="First player">  
+
+<label>PLAYER 2 NAME</label>  
+<input id="player2" placeholder="Second player">  
+
+<label>STARTING WORD</label>  
+<input id="startingWord" placeholder="Example: FOOD">  
+
+<button id="startBtn" onclick="beginGame()">  
+  START GAME  
+</button>  
+
+<button class="secondary"  
+  onclick="showScreen('home')">  
+  BACK  
+</button>  
+
+<div id="setupMessage" class="message"></div>
+
+  </div>  
+</section>  <!-- GAME -->  <section id="game" class="screen">    <h2>GAME ARENA</h2>    <div class="player" id="playerCard1">  
+    <span id="name1">Player 1</span>  
+    <span class="status" id="status1">PLAYER 1</span>  
+  </div>    <div class="player" id="playerCard2">  
+    <span id="name2">Player 2</span>  
+    <span class="status" id="status2">PLAYER 2</span>  
+  </div>    <div class="card center">  <p class="small">CURRENT WORD</p>  
+
+<div class="word" id="currentWord">FOOD</div>  
+
+<p class="status" id="turn">PLAYER 1'S TURN</p>  
+
+<p class="definition" id="currentDefinition"></p>
+
+  </div>    <div class="card">  <label>ENTER YOUR NEW WORD</label>  
+
+<input id="newWord" placeholder="Enter a new word"  
+  autocomplete="off">  
+
+<button id="submitBtn" onclick="submitWord()">  
+  SUBMIT WORD  
+</button>  
+
+<button class="secondary"  
+  id="stuckBtn" onclick="declareStuck()">  
+  I'M STUCK  
+</button>  
+
+<div class="message" id="message"></div>
+
+  </div>    <!-- CHALLENGE -->    <div class="card" id="challengeBox">  <h2>OPPONENT'S CHALLENGE</h2>  
+
+<p class="small" id="challengeText">  
+  Demonstrate another possible word.  
+</p>  
+
+<label>ENTER YOUR PROOF WORD</label>  
+
+<input id="proofWord" placeholder="Enter alternative word">  
+
+<button id="proofBtn" onclick="proveWord()">  
+  PROVE WORD  
+</button>  
+
+<button class="secondary" onclick="drawGame()">  
+  CANNOT PROVE - DRAW  
+</button>  
+
+<div class="message" id="proofMessage"></div>
+
+  </div>    <div class="card">  
+    <h2>WORD HISTORY</h2>  
+    <div class="history" id="history"></div>  
+  </div>  </section>  <!-- INSTRUCTIONS -->  <section id="instructions" class="screen">    <h2>HOW TO PLAY</h2>    <div class="card">  <p>1. Two players participate.</p><br>  
+<p>2. Start with a meaningful English word.</p><br>  
+<p>3. Replace exactly one letter.</p><br>  
+<p>4. Create another meaningful word.</p><br>  
+<p>5. Keep the same number of letters.</p><br>  
+<p>6. Never repeat a word.</p><br>  
+<p>7. Players alternate turns.</p><br>  
+<p>8. A stuck player challenges the opponent.</p><br>  
+<p>9. If the opponent proves another word, the stuck player loses.</p><br>  
+<p>10. If the opponent cannot prove another word, the game is a draw.</p>  
+
+<button onclick="showScreen('home')">  
+  BACK HOME  
+</button>
+
+  </div>  
+</section>  <!-- RESULTS -->  <section id="results" class="screen">    <div class="hero">  <div class="result-icon" id="resultIcon">🏆</div>  
+
+<h1 id="resultTitle">  
+  VICTORY!  
+</h1>  
+
+<p id="resultDescription">  
+  The game has ended.  
+</p>
+
+  </div>    <div class="card">  <h2>FINAL RESULTS</h2>  
+
+<h2 id="winnerName">WINNER</h2>  
+
+<p class="definition" id="resultReason"></p>
+
+  </div>    <div class="card">  <h2>FINAL WORD CHAIN</h2>  
+
+<div class="history" id="finalHistory"></div>
+
+  </div>    <button onclick="restartGame()">  
+    PLAY AGAIN  
+  </button>  <button class="secondary"  
+onclick="showScreen('home')">
+MAIN MENU
+</button>
+
+</section>  </div>  <footer>  
+  WORD SWITCH © 2026 | THINK. SWITCH. WIN.  
+</footer>  <script>  
+  
+// GAME DATA  
+  
+let players = [];  
+let currentPlayer = 0;  
+let currentWord = "";  
+let usedWords = [];  
+let gameOver = false;  
+let challengeActive = false;  
+let busy = false;  
+  
+// SCREEN NAVIGATION  
+  
+function showScreen(id) {  
+  document.querySelectorAll(".screen").forEach(s => {  
+    s.classList.remove("active");  
+  });  
+  
+  document.getElementById(id).classList.add("active");  
+}  
+  
+// DICTIONARY  
+  
+async function getWordData(word) {  
+  const response = await fetch(  
+    "https://api.dictionaryapi.dev/api/v2/entries/en/" +  
+    encodeURIComponent(word)  
+  );  
+  
+  if (!response.ok) return null;  
+  
+  const data = await response.json();  
+  
+  return {  
+    word: data[0].word,  
+    definition:  
+      data[0]?.meanings?.[0]?.definitions?.[0]?.definition || ""  
+  };  
+}  
+  
+// LETTER VALIDATION  
+  
+function changeLetter(oldWord, newWord) {  
+  
+  if (oldWord.length !== newWord.length) {  
+    return false;  
+  }  
+  
+  let differences = 0;  
+  
+  for (let i = 0; i < oldWord.length; i++) {  
+    if (oldWord[i] !== newWord[i]) {  
+      differences++;  
+    }  
+  }  
+  
+  return differences === 1;  
+}  
+  
+// SETUP  
+  
+async function beginGame() {  
+  
+  if (busy) return;  
+  
+  const p1 = document.getElementById("player1").value.trim();  
+  const p2 = document.getElementById("player2").value.trim();  
+  
+  const word = document.getElementById("startingWord")  
+    .value.trim().toLowerCase();  
+  
+  const msg = document.getElementById("setupMessage");  
+  const btn = document.getElementById("startBtn");  
+  
+  if (!p1 || !p2 || !word) {  
+    msg.textContent = "Please fill in all fields.";  
+    return;  
+  }  
+  
+  if (p1.toLowerCase() === p2.toLowerCase()) {  
+    msg.textContent = "Please enter different player names.";  
+    return;  
+  }  
+  
+  if (!/^[a-z]+$/.test(word)) {  
+    msg.textContent = "Use English letters only.";  
+    return;  
+  }  
+  
+  busy = true;  
+  btn.disabled = true;  
+  msg.textContent = "Checking starting word...";  
+  
+  try {  
+  
+    const data = await getWordData(word);  
+  
+    if (!data) {  
+      msg.textContent = "Starting word not found in dictionary.";  
+      return;  
+    }  
+  
+    players = [p1, p2];  
+    currentPlayer = 0;  
+    currentWord = word;  
+    usedWords = [word];  
+  
+    gameOver = false;  
+    challengeActive = false;  
+  
+    document.getElementById("name1").textContent = p1;  
+    document.getElementById("name2").textContent = p2;  
+  
+    document.getElementById("currentWord").textContent =  
+      word.toUpperCase();  
+  
+    document.getElementById("currentDefinition").textContent =  
+      "Meaning: " + data.definition;  
+  
+    document.getElementById("history").textContent =  
+      word.toUpperCase();  
+  
+    document.getElementById("newWord").value = "";  
+    document.getElementById("proofWord").value = "";  
+  
+    document.getElementById("challengeBox").style.display = "none";  
+  
+    document.getElementById("message").textContent = "";  
+  
+    updateTurn();  
+    showScreen("game");  
+  
+  } catch (error) {  
+  
+    msg.textContent = "Connection failed. Check your internet.";  
+  
+  } finally {  
+  
+    busy = false;  
+    btn.disabled = false;  
+  
+  }  
+}  
+  
+// PLAYER TURNS  
+  
+function updateTurn() {  
+  
+  document.getElementById("turn").textContent =  
+    players[currentPlayer].toUpperCase() + "'S TURN";  
+  
+  document.getElementById("playerCard1")  
+    .classList.toggle("active-player", currentPlayer === 0);  
+  
+  document.getElementById("playerCard2")  
+    .classList.toggle("active-player", currentPlayer === 1);  
+}  
+  
+// WORD SUBMISSION  
+  
+async function submitWord() {  
+  
+  if (gameOver || challengeActive || busy) return;  
+  
+  const input = document.getElementById("newWord");  
+  const msg = document.getElementById("message");  
+  const btn = document.getElementById("submitBtn");  
+  
+  const newWord = input.value.trim().toLowerCase();  
+  
+  if (!/^[a-z]+$/.test(newWord)) {  
+    msg.textContent = "Enter letters only.";  
+    return;  
+  }  
+  
+  if (!changeLetter(currentWord, newWord)) {  
+    msg.textContent =  
+      "You must change exactly ONE letter.";  
+    return;  
+  }  
+  
+  if (usedWords.includes(newWord)) {  
+    msg.textContent = "This word has already been used.";  
+    return;  
+  }  
+  
+  busy = true;  
+  btn.disabled = true;  
+  msg.textContent = "Checking dictionary...";  
+  
+  try {  
+  
+    const data = await getWordData(newWord);  
+  
+    if (!data) {  
+      msg.textContent = "Not a recognised English word.";  
+      return;  
+    }  
+  
+    currentWord = newWord;  
+    usedWords.push(newWord);  
+  
+    document.getElementById("currentWord").textContent =  
+      newWord.toUpperCase();  
+  
+    document.getElementById("currentDefinition").textContent =  
+      "Meaning: " + data.definition;  
+  
+    document.getElementById("history").textContent =  
+      usedWords.map(w => w.toUpperCase()).join(" → ");  
+  
+    input.value = "";  
+  
+    currentPlayer = 1 - currentPlayer;  
+  
+    msg.textContent = "Valid move! " + data.definition;  
+  
+    updateTurn();  
+  
+  } catch (error) {  
+  
+    msg.textContent = "Dictionary connection failed.";  
+  
+  } finally {  
+  
+    busy = false;  
+    btn.disabled = false;  
+  
+  }  
+}  
+  
+// DECLARE STUCK  
+  
+function declareStuck() {  
+  
+  if (gameOver || challengeActive || busy) return;  
+  
+  challengeActive = true;  
+  
+  const opponent = 1 - currentPlayer;  
+  
+  document.getElementById("challengeBox").style.display = "block";  
+  
+  document.getElementById("challengeText").textContent =  
+    players[opponent] +  
+    ", demonstrate another valid word from " +  
+    currentWord.toUpperCase() + ".";  
+  
+  document.getElementById("proofMessage").textContent = "";  
+  
+  document.getElementById("proofWord").value = "";  
+  
+  document.getElementById("message").textContent =  
+    players[currentPlayer] + " is stuck!";  
+  
+  document.getElementById("turn").textContent =  
+    players[opponent].toUpperCase() + " MUST PROVE A WORD";  
+  
+}  
+  
+// PROOF SYSTEM  
+  
+async function proveWord() {  
+  
+  if (!challengeActive || gameOver || busy) return;  
+  
+  const proof = document.getElementById("proofWord")  
+    .value.trim().toLowerCase();  
+  
+  const msg = document.getElementById("proofMessage");  
+  const btn = document.getElementById("proofBtn");  
+  
+  if (!/^[a-z]+$/.test(proof)) {  
+    msg.textContent = "Enter letters only.";  
+    return;  
+  }  
+  
+  if (!changeLetter(currentWord, proof)) {  
+    msg.textContent = "Your proof must change exactly one letter.";  
+    return;  
+  }  
+  
+  if (usedWords.includes(proof)) {  
+    msg.textContent = "That word has already been used.";  
+    return;  
+  }  
+  
+  busy = true;  
+  btn.disabled = true;  
+  msg.textContent = "Checking your proof...";  
+  
+  try {  
+  
+    const data = await getWordData(proof);  
+  
+    if (!data) {  
+      msg.textContent = "Word not found. Try another proof.";  
+      return;  
+    }  
+  
+    const winner = 1 - currentPlayer;  
+  
+    usedWords.push(proof);  
+  
+    finishGame(  
+      players[winner],  
+      "WINNER",  
+      players[winner] + " proved another possible word: " +  
+      proof.toUpperCase() + ". Meaning: " + data.definition  
+    );  
+  
+  } catch (error) {  
+  
+    msg.textContent = "Dictionary connection failed.";  
+  
+  } finally {  
+  
+    busy = false;  
+    btn.disabled = false;  
+  
+  }  
+}  
+  
+// RESULTS  
+  
+function finishGame(winner, result, explanation) {  
+  
+  gameOver = true;  
+  challengeActive = false;  
+  
+  document.getElementById("resultIcon").textContent = "🏆";  
+  
+  document.getElementById("resultTitle").textContent =  
+    "VICTORY!";  
+  
+  document.getElementById("resultTitle").style.color =  
+    "#36ff8a";  
+  
+  document.getElementById("resultDescription").textContent =  
+    "The word battle has ended.";  
+  
+  document.getElementById("winnerName").textContent =  
+    winner.toUpperCase();  
+  
+  document.getElementById("resultReason").textContent =  
+    explanation;  
+  
+  document.getElementById("finalHistory").textContent =  
+    usedWords.map(w => w.toUpperCase()).join(" → ");  
+  
+  showScreen("results");  
+}  
+  
+// DRAW  
+  
+function drawGame() {  
+  
+  if (!challengeActive || gameOver || busy) return;  
+  
+  gameOver = true;  
+  challengeActive = false;  
+  
+  document.getElementById("resultIcon").textContent = "🤝";  
+  
+  document.getElementById("resultTitle").textContent =  
+    "IT'S A DRAW!";  
+  
+  document.getElementById("resultTitle").style.color =  
+    "#36ff8a";  
+  
+  document.getElementById("resultDescription").textContent =  
+    "Neither player demonstrated another valid word.";  
+  
+  document.getElementById("winnerName").textContent =  
+    "NO WINNER";  
+  
+  document.getElementById("resultReason").textContent =  
+    "The game ended in a draw.";  
+  
+  document.getElementById("finalHistory").textContent =  
+    usedWords.map(w => w.toUpperCase()).join(" → ");  
+  
+  showScreen("results");  
+}  
+  
+// RESTART  
+  
+function restartGame() {  
+  
+  showScreen("setup");  
+  
+  document.getElementById("startingWord").value = "";  
+  
+  document.getElementById("newWord").value = "";  
+  
+  document.getElementById("proofWord").value = "";  
+  
+  document.getElementById("setupMessage").textContent = "";  
+}  
+  
+</script>  </body>  
+</html>
